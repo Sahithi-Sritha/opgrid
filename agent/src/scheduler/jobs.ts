@@ -3,6 +3,7 @@ import { scrapeWellfound } from '../scrapers/wellfound'
 import { scrapeYCJobs } from '../scrapers/yc'
 import { scrapeTelegram } from '../scrapers/telegram'
 import { scrapeCareerPages } from '../scrapers/career-pages'
+import { scrapeJSearch } from '../scrapers/jsearch'
 import { classifyOpportunity } from '../classifier/tagger'
 import { supabase } from '../config/supabase'
 import { notifyNewOpportunities } from '../notifier/telegram'
@@ -20,6 +21,7 @@ export async function startScrapers() {
     { name: 'YC Jobs', fn: scrapeYCJobs },
     { name: 'Telegram', fn: scrapeTelegram },
     { name: 'Career Pages', fn: scrapeCareerPages },
+    { name: 'JSearch', fn: scrapeJSearch },
   ]
 
   let totalNew = 0
